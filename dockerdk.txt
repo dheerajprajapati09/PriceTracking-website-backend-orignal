@@ -1,0 +1,95 @@
+1. What is Docker?
+---------------
+Docker ek open-source platform hai jo applications ko unke saare dependencies ke saath ek isolated container mein 
+package karta hai, taaki woh application har environment (jaise development, testing, production) mein bina kisi
+problem ke easily chal sake.
+==================================================================================================================
+2. What is the difference between a Docker image and a Docker container?
+------------------------------------------------------------------------
+Docker image ek static blueprint hoti hai jisme application ka code aur dependencies hoti hain,
+jabki container us image ka running instance(server) hota hai. Image read-only hoti hai, container mutable hota hai.
+===================================================================================================================
+3. What is a Dockerfile?
+-------------------------
+Dockerfile ek configuration file hoti hai jisme instructions likhe hote hain to create a Docker image. Isme base 
+image, app files, dependencies, aur run commands define ki jaati hain.
+===================================================================================================================
+4. How do you build a Docker image?
+-----------------------------------
+docker build -t image-name .   (-t --> tag of the image)(.  --> build context)
+
+like ---> docker build -t dk .
+
+Yeh current directory me maujood Dockerfile se image banata hai, jise aap containers me run kar sakte ho.
+===================================================================================================================
+5. How do you run a Docker container?
+----------------------------------
+docker run -p 8080:8080 image-name   (-p  ---> port)  (docker run -p 8080:8081 dk)
+
+Yeh command image ko execute karta hai aur local port ko container port se bind karta hai.
+===================================================================================================================
+6. What is Docker Hub?
+----------------------
+Docker Hub ek cloud-based registry hai jahan Docker images ko public ya private tarike se store, share, 
+aur manage kiya ja sakta hai. Developers yahan se ready-made images pull(Dowload) karte hain ya apni push karte 
+hain.
+===================================================================================================================
+7. How is Docker different from Virtual Machines (VMs)?
+-------------------------------------------------------
+Docker lightweight aur fast hota hai kyunki yeh host OS ka kernel share karta hai, jabki VMs apna pura OS run karti
+hain. Docker less resources consume karta hai aur quickly start hota hai.
+====================================================================================================================
+9. How do you see running containers?
+-------------------------------------
+   docker ps 
+
+Yeh command container ID, image name, status, aur port bindings jaisi important details dikhata hai.
+===================================================================================================================
+10. How do you stop and remove a Docker container?
+--------------------------------------------------
+Container stop karne ke liye ---->   docker stop <container_id>
+aur remove karne ke liye -------->   docker rm <container_id>
+
+use kiya jata hai. Pehle container ko stop karna zaroori hai, tabhi remove ho sakta hai.
+===================================================================================================================
+
+docker --version                // Check Docker version
+docker info                    // Show Docker system info
+docker help                    // Get list of Docker commands
+
+docker build -t app-name .     // Build image from Dockerfile
+docker images                  // List all images
+docker rmi image-id            // Remove an image
+docker pull image-name         // Pull image from Docker Hub
+docker push image-name         // Push image to Docker Hub
+
+docker run image-name              // Run container
+docker run -d image-name           // Run container in background
+docker run -p 8080:8080 image      // Map ports (host:container)
+docker run --name myapp image      // Set custom container name
+docker ps                          // Show running containers
+docker ps -a                       // Show all containers (including stopped)
+docker stop container-id           // Stop a container
+docker start container-id          // Start a stopped container
+docker restart container-id        // Restart a container
+docker rm container-id             // Remove a container
+docker logs container-id           // View container logs
+
+===================================================================================================================
+Steps I do
+1. mvnw.cmd clean package
+   target/Password_learning-0.0.1-SNAPSHOT.jar
+
+2. Create docker file , right click on project then creat file 
+
+   FROM openjdk:17-jdk-slim
+   WORKDIR /app
+   COPY target/Password_learning-0.0.1-SNAPSHOT.jar app.jar
+   EXPOSE 8081
+   ENTRYPOINT ["java", "-jar", "app.jar"]
+
+3. docker build --load -t password-learning-app .
+
+4. docker run -p 8080:8081 password-learning-app
+
+5. http://localhost:8080
